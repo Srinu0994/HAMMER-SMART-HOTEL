@@ -1,0 +1,1179 @@
+/* The passage of light */
+.tools,
+.mydays,
+.save,
+.soundset,
+.arrange {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.tools {
+  gap: 2.3vw;
+}
+.mydays {
+  min-height: 44px;
+  justify-content: center;
+  position: relative;
+}
+.mydays b {
+  font-size: 11px;
+  font-weight: 500;
+}
+.clear .mydays {
+  text-shadow: 0 1px 6px #283a3a99;
+}
+.clear {
+  background: linear-gradient(#0c202836, transparent);
+}
+.sound b {
+  font-weight: inherit;
+}
+.soundset {
+  gap: 23px;
+}
+.transport {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 44px;
+  position: relative;
+}
+.transport:before {
+  content: "";
+  position: absolute;
+  left: -4px;
+  width: 1px;
+  height: 18px;
+  background: #fff7;
+}
+.film {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.6s;
+  animation: breathe 4.8s var(--ease);
+}
+.film.loaded.running {
+  opacity: 1;
+}
+.cover .sun path,
+.sprig.inked path {
+  stroke-dasharray: 160;
+  animation: trace 1.8s var(--ease) both;
+}
+.cover .sun path:nth-child(even) {
+  animation-delay: 0.18s;
+}
+@keyframes trace {
+  from {
+    stroke-dashoffset: 160;
+  }
+}
+.cover h1 .logo {
+  animation: unfold 1.4s var(--ease);
+}
+@keyframes unfold {
+  from {
+    clip-path: inset(0 0 95%);
+    translate: 0 12px;
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+main:not(.home) {
+  animation: arrive 0.65s var(--ease);
+}
+h2.inked {
+  animation: typeset 0.9s var(--ease);
+}
+@keyframes typeset {
+  from {
+    opacity: 0.1;
+    translate: 0 0.32em;
+    clip-path: inset(0 0 60%);
+  }
+  to {
+    clip-path: inset(-18%);
+  }
+}
+.menu[open] {
+  animation: curtain 0.66s var(--ease);
+}
+@keyframes curtain {
+  from {
+    clip-path: inset(0 0 100%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+.menu nav > div > div {
+  animation: arrive 0.6s 0.12s var(--ease) both;
+}
+.menu nav > div > div + div {
+  animation-delay: 0.2s;
+}
+.menu .photo {
+  animation: appear 0.45s;
+}
+.slide img {
+  animation: closer 0.55s var(--ease);
+}
+@keyframes closer {
+  from {
+    opacity: 0.15;
+    transform: scale(0.91);
+  }
+}
+.cursor {
+  position: fixed;
+  pointer-events: none;
+  z-index: 7;
+  left: 0;
+  top: 0;
+  border-radius: 50%;
+  background: var(--paper);
+  font: 600 13px var(--serif);
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  width: 66px;
+  height: 66px;
+  place-items: center;
+}
+.cursor:not([hidden]) {
+  display: grid;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .action,
+  .reserve {
+    translate: var(--dx, 0) var(--dy, 0);
+    transition:
+      translate 0.24s ease-out,
+      background 0.34s,
+      color 0.34s;
+  }
+  .gallery button,
+  .openpic,
+  .trio a,
+  .tile,
+  .details button {
+    cursor: none;
+  }
+}
+.figure-in,
+.keepsake,
+.save[aria-pressed="true"] svg {
+  animation: arrive 0.5s var(--ease);
+}
+.keepsake {
+  width: 120px;
+  height: auto;
+  mix-blend-mode: multiply;
+  transform-origin: 75% 20%;
+  animation: key 1.8s var(--ease);
+}
+@keyframes key {
+  0% {
+    transform: translateY(-18px) rotate(-20deg);
+    opacity: 0;
+  }
+  40% {
+    transform: rotate(10deg);
+  }
+  70% {
+    transform: rotate(-5deg);
+  }
+}
+.tracery {
+  margin-top: 55px;
+  color: var(--olive);
+  font-size: 10px;
+}
+.dial:not([hidden]) {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: calc(var(--head) - 1px);
+  height: 67px;
+  background: var(--paper);
+  display: grid;
+  grid-template-columns: 1fr min(58%, 950px) 1fr;
+  gap: 4vw;
+  padding-inline: var(--g);
+  align-items: center;
+  z-index: 8;
+  border-bottom: 1px solid var(--line);
+  animation: arrive 0.4s;
+  transition:
+    background 0.7s,
+    color 0.7s;
+}
+.dial.late {
+  color: var(--paper);
+  background: #153542;
+}
+.dial .sound {
+  justify-self: end;
+}
+.currentMoment {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  white-space: nowrap;
+}
+.currentMoment em {
+  font-size: 24px;
+}
+.currentMoment span {
+  font-variant-numeric: tabular-nums;
+}
+.arc {
+  height: 54px;
+  position: relative;
+  touch-action: none;
+  cursor: grab;
+}
+.arc:active {
+  cursor: grabbing;
+}
+.orbit {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 30px;
+  opacity: 0.5;
+}
+.arc button {
+  position: absolute;
+  width: 12%;
+  height: 56px;
+  transform: translate(-50%, -16px);
+  cursor: inherit;
+}
+.arc i,
+.arc small {
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.arc small {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.07em;
+  top: 37px;
+}
+.arc i {
+  top: 16px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  transition: transform 0.2s var(--ease), background 0.2s;
+}
+.arc button[aria-current] i {
+  width: 10px;
+  height: 10px;
+  background: var(--vermilion, #c83728);
+}
+.late .arc button[aria-current] i {
+  background: #f3cb8f;
+}
+.arc button:hover small,
+.arc button[aria-current] small {
+  font-weight: 700;
+}
+.shutters {
+  position: relative;
+  overflow: hidden;
+}
+.shutters i {
+  display: block;
+  position: absolute;
+  inset: 0 48% 0 0;
+  background:
+    repeating-linear-gradient(0deg, #dbc5a20e 0 2px, #efd5ae18 2px 3px),
+    repeating-linear-gradient(
+      90deg,
+      #9e815e77,
+      #fff5da99 14%,
+      #fefbe799 21%,
+      #a4794e77 33%
+    );
+  background-color: #f5ebd591;
+  box-shadow: 5px 0 15px #54423122;
+  transform: translateX(calc(-104% * var(--reveal, 1)));
+  transition: transform 0.4s var(--ease);
+}
+.shutters i:last-child {
+  inset: 0 0 0 48%;
+  transform: translateX(calc(104% * var(--reveal, 1)));
+}
+.breakfast > div .photo {
+  translate: calc(44% * (1 - var(--reveal, 1))) 0;
+  rotate: calc(-6deg * (1 - var(--reveal, 1)));
+  z-index: 1;
+}
+.grove {
+  display: grid;
+  grid-template-columns: 1.42fr 1fr;
+  background: #edefdc;
+  align-items: center;
+}
+.grove figure {
+  height: 100%;
+  aspect-ratio: auto;
+  min-height: 65svh;
+}
+.grove > div {
+  padding: 12%;
+}
+.engraving {
+  width: clamp(105px, 10vw, 195px);
+  mix-blend-mode: multiply;
+  height: auto;
+  margin-bottom: 25px;
+}
+.engraving.inked {
+  animation: sketch 1.25s var(--ease);
+}
+@keyframes sketch {
+  from {
+    clip-path: inset(0 0 100% 0);
+    opacity: 0;
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+.noon {
+  clip-path: inset(
+    calc(21% * (1 - var(--reveal, 1))) calc(23% * (1 - var(--reveal, 1)))
+  );
+  transition: clip-path 0.35s;
+  overflow: hidden;
+}
+.noon .photo img {
+  transform: scale(calc(1.23 - 0.23 * var(--reveal, 1)));
+}
+.evening {
+  background: linear-gradient(180deg, #efe2c9, #e7c1a1 67%, #cb8766);
+  background-size: 100% 155%;
+  background-position: 50% calc(100% * var(--reveal, 1));
+}
+.supper .photo:first-child:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 55% 60%, #ffb34342, transparent 46%);
+  animation: candles 3.7s infinite alternate;
+}
+@keyframes candles {
+  25%,
+  60% {
+    opacity: 0.28;
+  }
+  20%,
+  75% {
+    opacity: 0.7;
+  }
+  50%,
+  100% {
+    opacity: 0.95;
+  }
+}
+.script {
+  font:
+    400 clamp(40px, 5.5vw, 115px) / 1.3 "Allura",
+    cursive;
+  text-wrap: balance;
+}
+p.script {
+  font:
+    400 clamp(29px, 2.5vw, 56px) / 1.5 "Allura",
+    cursive;
+}
+.script.inked {
+  animation: signature 2.1s var(--ease);
+}
+@keyframes signature {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+.closing {
+  padding: 0;
+  position: relative;
+  background: #0d2631;
+}
+.closing > .photo {
+  height: 86svh;
+  min-height: 520px;
+  aspect-ratio: auto;
+  width: 100%;
+}
+.closing > .photo:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    transparent,
+    #0a1e3026 42%,
+    #0c202aa6 75%,
+    #0d2631
+  );
+}
+.goodnight {
+  position: absolute;
+  inset: max(43svh, 270px) 4% auto;
+  text-shadow: 0 2px 19px #00121c;
+}
+.goodnight .script {
+  margin-top: 25px;
+}
+.lastcall {
+  padding: 40px 7% 110px;
+}
+footer {
+  background-color: #0d2631;
+  border-top: 1px solid #fffaeb30;
+}
+footer > div:first-child .logo {
+  transition: scale 0.65s;
+}
+footer > div:first-child a:hover .logo {
+  scale: 1.045;
+}
+/* Property illustration */
+.map {
+  transition: color 0.65s;
+}
+main:has(.afterDark) {
+  background: #0d2631;
+}
+.afterDark {
+  color: var(--paper);
+  --line: #f1ecd444;
+}
+.afterDark .drawing button:not([aria-pressed="true"]) {
+  color: var(--sea);
+}
+.map > div:first-of-type {
+  margin-top: 24px;
+}
+.maptools {
+  margin-bottom: 12px;
+}
+.maptools button {
+  min-width: 44px;
+  height: 44px;
+}
+.maptools span button:nth-child(2) {
+  font-size: 13px;
+}
+.mapSide {
+  min-width: 0;
+}
+.viewport {
+  overflow: hidden;
+  position: relative;
+  user-select: none;
+}
+.viewport.zoomed {
+  touch-action: none;
+  cursor: grab;
+}
+.drawing {
+  transition: transform 0.6s var(--ease);
+}
+.dragging .drawing {
+  transition: none;
+}
+.drawing button {
+  transform: translate(-50%, -50%) scale(var(--inverse));
+  color: var(--ink);
+}
+.drawing button[aria-pressed="true"],
+.drawing button:hover {
+  color: white;
+}
+.nocturne,
+.lights {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  pointer-events: none;
+}
+.nocturne,
+.lanterns {
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+.afterDark .nocturne {
+  opacity: 1;
+}
+.afterDark .lanterns {
+  filter: blur(8px);
+  animation: glow 3s ease-in-out infinite alternate;
+}
+@keyframes glow {
+  from {
+    opacity: 0.1;
+  }
+  to {
+    opacity: 0.9;
+  }
+}
+.littleboat {
+  animation: sail 19s ease-in-out infinite alternate;
+}
+@keyframes sail {
+  from {
+    transform: translate(-30px, 6px);
+  }
+  to {
+    transform: translate(149px, -8px);
+  }
+}
+.ripples {
+  animation: wave 4s ease-in-out infinite alternate;
+}
+@keyframes wave {
+  from {
+    opacity: 0.05;
+  }
+  to {
+    opacity: 0.59;
+    translate: 20px 0;
+  }
+}
+.footpath {
+  stroke: #fff8cf;
+  stroke-width: 5;
+  fill: none;
+  stroke-dasharray: 7 10;
+  stroke-linecap: round;
+  filter: drop-shadow(1px 1px 3px #2f2811);
+  animation: journey 3s linear infinite;
+}
+@keyframes journey {
+  to {
+    stroke-dashoffset: -68;
+  }
+}
+.roomList {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  font-size: 14px;
+}
+.roomList a:hover,
+.planLine a:hover,
+.itinerary aside a:hover {
+  text-decoration: underline;
+}
+.room {
+  --olive: var(--tint);
+}
+.room .description h2,
+.room .roomlead .label:not(.action) {
+  color: var(--tint);
+}
+.room.design7 .roomlead .label {
+  color: var(--paper);
+}
+.room.design7 .availability {
+  background: #203934;
+}
+.room:not(.design7) .availability {
+  background: var(--tint);
+}
+.roomactions {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.roomactions .save {
+  margin: 0;
+}
+.floor {
+  width: min(1000px, 94vw);
+}
+.planTour {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 5%;
+  margin-block: 35px;
+}
+.planTour em {
+  display: block;
+  font-size: 28px;
+  margin-block: 20px;
+}
+.planTour .photo {
+  animation: appear 0.5s;
+}
+.planDrawing {
+  position: relative;
+}
+.planDrawing svg {
+  margin: 0;
+}
+.planDrawing button {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  background: var(--paper);
+  font-size: 14px;
+}
+.planDrawing button[aria-pressed="true"] {
+  background: var(--sea);
+  color: white;
+  outline: 1px solid var(--sea);
+  outline-offset: 2px;
+}
+/* Personal itinerary */
+.save {
+  font-size: 14px;
+  min-height: 44px;
+  margin: 19px 0 0;
+  justify-content: center;
+}
+.save[aria-pressed="true"] {
+  font-weight: 600;
+}
+.save.compact {
+  margin: 0;
+  min-width: 44px;
+}
+.reader .save {
+  margin: 24px auto 0;
+}
+.itinerary {
+  padding-block: 80px var(--gap);
+}
+.itinerary > h1,
+.itinerary > p {
+  text-align: center;
+}
+.itinerary > p {
+  margin: 25px auto 68px;
+  max-width: 60ch;
+}
+.itinerary .blank .photo {
+  margin-bottom: 26px;
+}
+.itinerary aside {
+  max-height: calc(100dvh - var(--head) - 18px);
+  overflow: auto;
+}
+.itinerary aside details {
+  padding-block: 11px;
+}
+.itinerary .bookgrid > div > h3 {
+  margin: 24px 0 20px;
+}
+.itinerary .bookgrid > div > h3:first-child {
+  margin-top: 0;
+}
+.planLine {
+  display: grid;
+  grid-template-columns: 29% auto 44px;
+  gap: 4%;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  padding-block: 22px;
+}
+.planLine h3 {
+  margin-bottom: 8px;
+}
+.arrange {
+  gap: 4px;
+  margin-top: 6px;
+}
+.arrange select {
+  appearance: auto;
+  color: var(--sea);
+  background: none;
+  border: none;
+  font: 500 16px var(--sans);
+  min-height: 42px;
+  padding-right: 6px;
+}
+.arrange button {
+  width: 38px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+}
+.arrange button svg {
+  width: 18px;
+}
+.export {
+  margin-top: 38px;
+}
+.export .text {
+  display: inline-flex;
+  margin-top: 16px;
+}
+.visit {
+  margin-bottom: 18px;
+}
+.visit p {
+  font-size: 14px;
+}
+/* The Journal */
+.letter .mast {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  border-bottom: 1px solid var(--line);
+  padding-block: 35px 20px;
+}
+.letter .mast a {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.letter .opener {
+  margin-block: 6vw;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 3vw 7%;
+  align-items: center;
+}
+.letter .opener h1 {
+  font-size: clamp(59px, 7.5vw, 154px);
+}
+.letter .opener .photo {
+  grid-area: 1/2/3/3;
+  aspect-ratio: 0.88;
+}
+.letter .opener p {
+  font: 500 clamp(20px, 1.85vw, 34px) / 1.32 var(--serif);
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+.letter .inset {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 9%;
+  align-items: center;
+}
+.letter .inset .photo {
+  aspect-ratio: 1.12;
+}
+.letter blockquote {
+  margin: 0;
+  font: 600 clamp(26px, 2.7vw, 56px) / 1.15 var(--serif);
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+.letter .prose {
+  margin-block: 7vw;
+}
+.edition0 .opener,
+.edition2 .opener {
+  text-align: center;
+  display: block;
+}
+.edition0 .opener .photo,
+.edition2 .opener .photo {
+  margin-block: 4vw;
+  aspect-ratio: 2;
+}
+.edition0 .opener .photo {
+  width: 79%;
+  aspect-ratio: 1.66;
+  margin-inline: auto;
+  rotate: -2deg;
+  border: 12px solid #fffdf8;
+  box-shadow: 0 8px 28px #432a1524;
+}
+.edition0 .opener p,
+.edition2 .opener p,
+.edition0 .engraving,
+.edition2 .engraving {
+  margin-inline: auto;
+}
+.edition0 .inset .photo,
+.edition3 .inset .photo {
+  order: 2;
+}
+.edition3 .opener .photo {
+  grid-column: 1;
+}
+.letter .readnext {
+  position: relative;
+  display: grid;
+  place-items: center;
+  color: white;
+  text-align: center;
+  background: var(--sea);
+}
+.readnext .photo {
+  width: 100%;
+  height: 60svh;
+  min-height: 400px;
+  aspect-ratio: auto;
+  opacity: 0.55;
+}
+.readnext > div {
+  position: absolute;
+  max-width: 90%;
+}
+@media (min-width: 1000px) {
+  .letters {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6vw;
+  }
+  .letters a:first-child {
+    grid-column: 1/-1;
+    margin-bottom: 0;
+  }
+  .letters a:not(:first-child) {
+    display: block;
+    border-top: none;
+    padding: 0;
+    margin: 0;
+  }
+  .letters a:not(:first-child) .photo {
+    margin-bottom: 28px;
+  }
+  .letters a:last-child {
+    grid-column: 1/-1;
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+  }
+  .letters a:not(:first-child) h2 {
+    font-size: 4vw;
+  }
+}
+
+@media (max-width: 1080px) {
+  .currentMoment {
+    flex-direction: column;
+    align-items: start;
+    gap: 1px;
+  }
+  .currentMoment em {
+    font-size: 21px;
+  }
+  .mydays span {
+    display: none;
+  }
+  .mydays {
+    width: 42px;
+  }
+  .dial .sound b {
+    display: none;
+  }
+  .dial .sound {
+    width: 44px;
+  }
+  .dial:not([hidden]) {
+    grid-template-columns: 115px 1fr 44px;
+    gap: 5vw;
+  }
+  .grove > div {
+    padding: 8%;
+  }
+  .mydays b {
+    position: absolute;
+    top: 4px;
+    right: 0;
+  }
+}
+@media (max-width: 740px) {
+  .film {
+    object-position: 30% center;
+  }
+  .tools {
+    gap: 4px;
+  }
+  header:has(.brand) .mydays {
+    position: absolute;
+    left: calc(var(--g) + 76px);
+  }
+  .soundset {
+    gap: 9px;
+  }
+  .soundset .transport {
+    width: 31px;
+  }
+  .transport:before {
+    display: none;
+  }
+  .dial:not([hidden]) {
+    grid-template-columns: 69px 1fr 33px;
+    gap: 5vw;
+    padding-inline: 4vw;
+    height: 55px;
+  }
+  .currentMoment em {
+    font-size: 17px;
+  }
+  .currentMoment span {
+    font-size: 10px;
+  }
+  .dial .sound {
+    width: 34px;
+  }
+  .arc {
+    height: 41px;
+    translate: 0 6px;
+  }
+  .arc small {
+    display: none;
+  }
+  .arc button {
+    height: 42px;
+    width: 14%;
+  }
+  .arc i {
+    top: 16px;
+    width: 5px;
+    height: 5px;
+  }
+  .morning .shutters {
+    padding-left: 0;
+  }
+  .grove {
+    display: flex;
+    flex-direction: column;
+  }
+  .grove figure {
+    min-height: 0;
+    aspect-ratio: 1;
+    width: 100%;
+  }
+  .grove > div {
+    padding: 36px 7% 65px;
+  }
+  .grove .engraving {
+    float: right;
+    width: 75px;
+    margin: 0 0 0 14px;
+  }
+  .closing > .photo img {
+    object-position: 27%;
+  }
+  .closing > .photo {
+    height: 72svh;
+  }
+  .goodnight {
+    top: max(36svh, 260px);
+  }
+  .goodnight .script {
+    font-size: clamp(46px, 12vw, 75px);
+  }
+  .lastcall {
+    padding-bottom: 70px;
+  }
+  .roomactions {
+    display: flex;
+    flex-direction: row;
+    gap: 22px;
+    flex-wrap: wrap;
+    align-items: end;
+  }
+  .roomactions .save {
+    font-size: 13px;
+  }
+  .roomactions .action {
+    font-size: 10px;
+  }
+  .design2 .roomactions,
+  .design5 .roomactions,
+  .design6 .roomactions,
+  .design7 .roomactions {
+    justify-content: center;
+  }
+  .description .engraving {
+    width: 90px;
+  }
+  .design1 .engraving,
+  .design4 .engraving {
+    margin: auto auto 12px;
+  }
+  .planTour {
+    display: block;
+    margin: 18px auto;
+    max-width: 360px;
+  }
+  .planTour .photo {
+    aspect-ratio: 1.9;
+    margin-top: 10px;
+  }
+  .planTour em {
+    font-size: 25px;
+    margin-bottom: 8px;
+  }
+  .planDrawing button {
+    width: 34px;
+    height: 34px;
+  }
+  .floor {
+    padding: 48px 18px 25px;
+  }
+  .itinerary {
+    padding-top: 42px;
+  }
+  .itinerary aside {
+    max-height: none;
+  }
+  .itinerary .bookgrid > div {
+    order: -2;
+  }
+  .itinerary > p {
+    margin-bottom: 40px;
+  }
+  .planLine {
+    grid-template-columns: 22% minmax(0, 1fr) 34px;
+    gap: 4%;
+    align-items: start;
+  }
+  .planLine .photo {
+    aspect-ratio: 0.66;
+  }
+  .planLine .save {
+    min-width: 34px;
+  }
+  .planLine h3 {
+    font-size: 26px;
+  }
+  .arrange button {
+    width: 28px;
+  }
+  .blank .photo {
+    display: none;
+  }
+  .export .solid {
+    max-width: 100%;
+  }
+  .letter .mast {
+    padding-top: 15px;
+  }
+  .letter .opener,
+  .letter .inset {
+    display: block;
+    margin-block: 42px;
+  }
+  .letter .opener h1 {
+    font-size: 13vw;
+  }
+  .letter .opener .photo {
+    aspect-ratio: 1.14;
+    width: 100%;
+    margin-block: 32px;
+  }
+  .letter .opener .engraving {
+    float: right;
+    margin: 0 0 10px 14px;
+    width: 80px;
+  }
+  .letter .opener p {
+    text-align: left;
+  }
+  .letter .prose {
+    margin-block: 48px;
+  }
+  .letter blockquote {
+    margin: 36px 0;
+  }
+}
+@media (max-width: 425px) {
+  header:has(.brand) .hamburger {
+    font-size: 0;
+    width: 42px;
+  }
+  header:has(.brand) .mydays {
+    left: calc(var(--g) + 44px);
+  }
+  header:has(.brand) .reserve {
+    padding-inline: 11px;
+    letter-spacing: 0.1em;
+  }
+  .roomactions {
+    gap: 4px 15px;
+  }
+  .roomactions .action {
+    gap: 7px;
+  }
+}
+@media (max-width: 380px) {
+  .soundset .sound b {
+    display: none;
+  }
+  .soundset .sound,
+  .soundset .transport {
+    width: 44px;
+  }
+}
+@media (max-height: 510px) and (orientation: landscape) {
+  .dial:not([hidden]) {
+    height: 48px;
+  }
+  .dial .arc small {
+    display: none;
+  }
+  .dial .arc {
+    translate: 0 8px;
+  }
+  .planTour {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    max-width: 100%;
+    gap: 3%;
+  }
+  .planTour .photo {
+    aspect-ratio: 2;
+  }
+  .floor {
+    padding: 18px;
+  }
+  .planDrawing button {
+    width: 28px;
+    height: 28px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shutters i,
+  .cursor:not([hidden]) {
+    display: none;
+  }
+  .action,
+  .reserve {
+    translate: none;
+  }
+}
+@media print {
+  .itinerary aside,
+  .itinerary .save,
+  .arrange button,
+  .export a,
+  .export button,
+  footer {
+    display: none;
+  }
+  .planLine {
+    break-inside: avoid;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home section {
+    --reveal: 1 !important;
+  }
+}

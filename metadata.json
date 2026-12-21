@@ -1,0 +1,6 @@
+{
+  "name": "HAMMER — Autonomous Smart Hotel & Guest Experience Agent",
+  "description": "HAMMER is an autonomous multi-agent smart hotel and guest experience platform combining a boutique coastal hotel showcase, natural-language concierge chat, human-in-the-loop approval gates, and a live operations dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

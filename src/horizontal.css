@@ -1,0 +1,555 @@
+/* Horizontal Dawn-to-Starlight Panorama (Home page only) */
+
+html.h-mode,
+html.h-mode body,
+html.h-mode #root {
+  height: 100svh;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+.h-stage {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  width: 100vw;
+  height: 100svh;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.h-stage::-webkit-scrollbar {
+  display: none;
+}
+
+.h-stage > main {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  flex: 0 0 auto;
+  height: 100svh;
+  padding-top: 0;
+}
+
+/* Whisper-thin editorial progress track along the bottom edge */
+.h-progress {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: #273d361c;
+  z-index: 25;
+  pointer-events: none;
+}
+.h-progress span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--vermilion);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+/* Discreet floating horizontal step buttons */
+.h-nav {
+  position: fixed;
+  right: var(--g);
+  bottom: 20px;
+  display: flex;
+  gap: 10px;
+  z-index: 16;
+  pointer-events: none;
+}
+.h-nav .circle {
+  pointer-events: auto;
+  width: 44px;
+  height: 44px;
+  background: #faf7efe8;
+  color: var(--ink);
+  border-color: #273d3645;
+  backdrop-filter: blur(8px);
+}
+.h-nav .circle:hover:not(:disabled) {
+  background: var(--vermilion);
+  border-color: var(--vermilion);
+  color: var(--paper);
+}
+.h-nav .circle:disabled {
+  opacity: 0.28;
+  pointer-events: none;
+}
+
+/* Global panel baseline inside horizontal Home stage */
+.h-stage .wrap {
+  width: auto;
+  max-width: none;
+  margin-inline: 0;
+}
+.h-stage main > section {
+  flex: 0 0 auto;
+  height: 100svh;
+  margin-bottom: 0;
+  box-sizing: border-box;
+}
+
+/* ==========================================================================
+   HOME — Dawn to Starlight Horizontal Panorama
+   ========================================================================== */
+
+.h-stage main.home {
+  --h-top: calc(var(--head) + 74px);
+  --h-pad: clamp(32px, 4.5vw, 72px);
+}
+
+.h-stage main.home .cover {
+  flex: 0 0 100vw;
+  width: 100vw;
+  height: 100svh;
+  min-height: 0;
+  border-right: 1px solid var(--line);
+}
+
+.h-stage main.home h2 {
+  font-size: clamp(30px, min(4vw, 6.4svh), 78px);
+  margin: 14px 0 18px;
+}
+.h-stage main.home .welcome h2,
+.h-stage main.home .evening h2,
+.h-stage main.home .journalTease > h2,
+.h-stage main.home .closing h2,
+.h-stage main.home .noon h2 {
+  font-size: clamp(34px, min(4.6vw, 7.2svh), 88px);
+}
+.h-stage main.home p {
+  font-size: clamp(15px, min(1.05vw, 2.05svh), 19px);
+  line-height: 1.68;
+  margin: 14px 0;
+}
+
+/* Welcome / Opener */
+.h-stage main.home .welcome {
+  flex: 0 0 clamp(620px, 72vw, 960px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--h-top) var(--h-pad) 52px;
+  border-right: 1px solid var(--line);
+}
+.h-stage main.home .welcome .sprig {
+  width: clamp(84px, 10svh, 118px);
+  margin: 0 auto 18px;
+}
+.h-stage main.home .welcome .tracery {
+  margin-top: clamp(24px, 4svh, 44px);
+}
+
+/* 07:00 Morning */
+.h-stage main.home .morning {
+  flex: 0 0 clamp(840px, 88vw, 1280px);
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  align-items: center;
+  gap: clamp(32px, 5vw, 84px);
+  padding: var(--h-top) var(--h-pad) 52px;
+  border-right: 1px solid var(--line);
+}
+.h-stage main.home .morning .shutters {
+  height: min(60svh, 540px);
+  width: 100%;
+  display: grid;
+  place-items: center;
+}
+.h-stage main.home .morning .photo {
+  height: 100%;
+  width: 100%;
+  aspect-ratio: auto;
+}
+
+/* 09:00 Breakfast */
+.h-stage main.home .breakfast {
+  flex: 0 0 clamp(880px, 90vw, 1320px);
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  align-items: center;
+  gap: clamp(32px, 5vw, 80px);
+  padding: var(--h-top) var(--h-pad) 52px;
+  border-right: 1px solid var(--line);
+}
+.h-stage main.home .breakfast > div {
+  padding-left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.h-stage main.home .breakfast > div .photo {
+  width: min(56%, 290px);
+  height: min(22svh, 190px);
+  aspect-ratio: auto;
+  margin: clamp(14px, 2.5svh, 28px) 0 0 auto;
+}
+.h-stage main.home .breakfast > .photo {
+  height: min(62svh, 560px);
+  width: 100%;
+  aspect-ratio: auto;
+  align-self: center;
+  margin-top: 0;
+}
+
+/* 11:30 Citrus Terraces */
+.h-stage main.home .grove {
+  flex: 0 0 clamp(880px, 90vw, 1340px);
+  display: grid;
+  grid-template-columns: 1.15fr 0.95fr;
+  align-items: center;
+  gap: clamp(28px, 4vw, 64px);
+  padding: var(--h-top) var(--h-pad) 52px;
+}
+.h-stage main.home .grove figure {
+  height: min(64svh, 580px);
+  min-height: 0;
+  width: 100%;
+}
+.h-stage main.home .grove > div {
+  padding: 0 4%;
+}
+.h-stage main.home .grove .engraving {
+  width: clamp(72px, 10svh, 136px);
+  margin-bottom: 14px;
+}
+
+/* 14:00 Sheltered Cove */
+.h-stage main.home .noon {
+  flex: 0 0 clamp(840px, 94vw, 1380px);
+  height: 100svh;
+  min-height: 0;
+  padding: var(--h-top) var(--h-pad) 44px;
+  gap: clamp(14px, 2.2svh, 28px);
+  clip-path: none;
+}
+.h-stage main.home .noon > .photo {
+  height: min(44svh, 430px);
+  width: min(94%, 1060px);
+}
+.h-stage main.home .noon h2 {
+  margin: 10px auto 6px;
+}
+
+/* 16:30 Stone Baths */
+.h-stage main.home .rest {
+  flex: 0 0 clamp(900px, 92vw, 1360px);
+  display: grid;
+  grid-template-columns: 0.85fr 1.25fr 0.8fr;
+  align-items: center;
+  gap: clamp(24px, 3.8vw, 60px);
+  padding: var(--h-top) var(--h-pad) 52px;
+  border-right: 1px solid var(--line);
+}
+.h-stage main.home .rest .photo {
+  height: min(52svh, 460px);
+  width: 100%;
+  aspect-ratio: auto;
+  align-self: center;
+  margin-top: 0;
+}
+.h-stage main.home .rest .photo:first-child {
+  align-self: start;
+  margin-top: 2svh;
+}
+.h-stage main.home .rest .photo:last-child {
+  align-self: end;
+  margin-top: 0;
+  margin-bottom: 2svh;
+}
+
+/* 18:30 Aperitivo */
+.h-stage main.home .evening {
+  flex: 0 0 clamp(800px, 86vw, 1220px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--h-top) var(--h-pad) 48px;
+  background: linear-gradient(90deg, #f6ecd9, #efdcc0 58%, #e6caa7);
+  background-size: 145% 100%;
+  background-position: calc(100% * var(--reveal, 1)) 50%;
+}
+.h-stage main.home .evening > .wrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.h-stage main.home .evening .photo {
+  width: min(64%, 520px);
+  height: min(32svh, 300px);
+  aspect-ratio: auto;
+  margin: clamp(14px, 2svh, 24px) auto;
+}
+.h-stage main.home .evening p {
+  font-size: clamp(20px, min(2vw, 3.2svh), 36px);
+  max-width: 34ch;
+  margin: 8px auto 10px;
+}
+
+/* 20:30 Supper */
+.h-stage main.home .supper {
+  flex: 0 0 clamp(920px, 94vw, 1380px);
+  width: auto;
+  margin: 0;
+  padding: var(--h-top) var(--h-pad) 52px;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: clamp(32px, 5vw, 76px);
+}
+.h-stage main.home .supper > .photo:first-child {
+  height: min(62svh, 540px);
+  width: 100%;
+  aspect-ratio: auto;
+}
+.h-stage main.home .supper > .photo:last-child {
+  width: min(17%, 220px);
+  height: min(22svh, 190px);
+  aspect-ratio: auto;
+  bottom: 7%;
+  left: 33%;
+}
+.h-stage main.home .supper > div {
+  padding-left: 0;
+}
+
+/* Tomorrow / Around the bay */
+.h-stage main.home .beyond {
+  flex: 0 0 clamp(860px, 88vw, 1280px);
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  align-items: center;
+  gap: clamp(32px, 5vw, 76px);
+  padding: var(--h-top) var(--h-pad) 52px;
+  border-right: 1px solid var(--line);
+}
+.h-stage main.home .beyond > div {
+  padding-left: 0;
+}
+.h-stage main.home .beyond > .photo {
+  height: min(62svh, 540px);
+  width: 100%;
+  aspect-ratio: auto;
+}
+
+/* Estate Map Preview */
+.h-stage main.home .atlas {
+  flex: 0 0 clamp(780px, 84vw, 1180px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--h-top) var(--h-pad) 48px;
+}
+.h-stage main.home .atlas a {
+  width: 100%;
+  height: min(66svh, 580px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.h-stage main.home .atlas .photo {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+}
+
+/* The Notebooks */
+.h-stage main.home .journalTease {
+  flex: 0 0 clamp(980px, 98vw, 1440px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--h-top) var(--h-pad) 48px;
+}
+.h-stage main.home .journalTease > h2 {
+  margin: 8px 0 0;
+}
+.h-stage main.home .journalTease > .action {
+  align-self: center;
+}
+.h-stage main.home .journalTease .trio {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(18px, 2.5vw, 36px);
+  margin: clamp(18px, 3svh, 34px) 0 clamp(12px, 2svh, 24px);
+}
+.h-stage main.home .journalTease .trio .photo {
+  height: min(30svh, 270px);
+  width: 100%;
+  aspect-ratio: auto;
+}
+.h-stage main.home .journalTease .trio h3 {
+  font-size: clamp(22px, min(2vw, 3.1svh), 36px);
+  margin-top: 14px;
+}
+
+/* 23:00 Closing Nocturne */
+.h-stage main.home .closing {
+  flex: 0 0 clamp(940px, 98vw, 1420px);
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  grid-template-rows: 1fr auto;
+  align-items: center;
+  gap: 16px clamp(28px, 4.5vw, 72px);
+  padding: var(--h-top) var(--h-pad) 52px;
+  text-align: center;
+  border-right: 1px solid #fffaeb24;
+}
+.h-stage main.home .closing > .photo {
+  grid-column: 1;
+  grid-row: 1;
+  height: min(46svh, 420px);
+  min-height: 0;
+  width: 100%;
+}
+.h-stage main.home .closing .goodnight {
+  grid-column: 1;
+  grid-row: 2;
+  margin-top: 0;
+}
+.h-stage main.home .closing .goodnight .script {
+  font-size: clamp(34px, min(4.2vw, 6.8svh), 82px);
+  margin-top: 10px;
+}
+.h-stage main.home .closing .lastcall {
+  grid-column: 2;
+  grid-row: 1 / -1;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.h-stage main.home .closing .lastcall .sun {
+  width: clamp(58px, 8svh, 84px);
+  margin-bottom: 14px;
+}
+
+/* Closing Horizontal Footer Panel (Home only) */
+.h-stage > footer {
+  flex: 0 0 clamp(680px, 78vw, 1060px);
+  height: 100svh;
+  padding: calc(var(--head) + 44px) clamp(36px, 5vw, 76px) 44px;
+  border-top: none;
+  border-left: 1px solid #fffaeb24;
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  grid-template-rows: 1fr auto;
+  align-items: center;
+  gap: 32px clamp(32px, 5vw, 72px);
+}
+.h-stage > footer > div:first-child {
+  justify-self: center;
+}
+.h-stage > footer .footnote {
+  grid-column: 1 / -1;
+  align-self: end;
+}
+
+/* Mobile Home Horizontal Panorama */
+@media (max-width: 740px) {
+  .h-nav {
+    display: none;
+  }
+
+  .h-stage main.home {
+    --h-top: calc(var(--head) + 58px);
+    --h-pad: 6vw;
+  }
+
+  .h-stage main.home .welcome,
+  .h-stage main.home .morning,
+  .h-stage main.home .breakfast,
+  .h-stage main.home .grove,
+  .h-stage main.home .noon,
+  .h-stage main.home .rest,
+  .h-stage main.home .evening,
+  .h-stage main.home .supper,
+  .h-stage main.home .beyond,
+  .h-stage main.home .atlas,
+  .h-stage main.home .journalTease,
+  .h-stage main.home .closing {
+    flex: 0 0 100vw;
+    width: 100vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 14px;
+    padding: var(--h-top) var(--h-pad) 28px;
+  }
+
+  .h-stage main.home .morning .shutters,
+  .h-stage main.home .breakfast > .photo,
+  .h-stage main.home .grove figure,
+  .h-stage main.home .noon > .photo,
+  .h-stage main.home .rest .photo:first-child,
+  .h-stage main.home .evening .photo,
+  .h-stage main.home .supper > .photo:first-child,
+  .h-stage main.home .beyond > .photo,
+  .h-stage main.home .closing > .photo {
+    height: min(32svh, 250px);
+    width: 100%;
+    max-width: 440px;
+  }
+
+  .h-stage main.home .breakfast > div {
+    align-items: center;
+  }
+  .h-stage main.home .breakfast > div .photo,
+  .h-stage main.home .rest .photo:last-child,
+  .h-stage main.home .supper > .photo:last-child {
+    display: none;
+  }
+
+  .h-stage main.home .journalTease .trio {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    width: 100%;
+    margin: 12px 0;
+  }
+  .h-stage main.home .journalTease .trio a:nth-child(n + 3) {
+    display: none;
+  }
+  .h-stage main.home .journalTease .trio .photo {
+    height: 15svh;
+  }
+
+  .h-stage > footer {
+    flex: 0 0 100vw;
+    width: 100vw;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr auto;
+    padding: calc(var(--head) + 24px) 6vw 24px;
+    gap: 18px;
+  }
+}
+
+/* Print safety */
+@media print {
+  html.h-mode,
+  html.h-mode body,
+  html.h-mode #root,
+  .h-stage,
+  .h-stage > main {
+    height: auto !important;
+    width: auto !important;
+    overflow: visible !important;
+    display: block !important;
+  }
+  .h-progress,
+  .h-nav {
+    display: none !important;
+  }
+}

@@ -1,0 +1,278 @@
+/* Playful MARVENA Riviera loading screen & parting shutter reveal */
+
+.mv-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  user-select: none;
+  overflow: hidden;
+  color: var(--ink);
+}
+
+.mv-shutter {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.2%;
+  background-color: var(--paper);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 24px,
+    rgba(39, 61, 54, 0.045) 24px,
+    rgba(39, 61, 54, 0.045) 25px
+  );
+  transition: transform 0.86s cubic-bezier(0.76, 0, 0.24, 1);
+  will-change: transform;
+}
+
+.mv-shutter-left {
+  left: 0;
+  border-right: 1px solid rgba(39, 61, 54, 0.14);
+}
+
+.mv-shutter-right {
+  right: 0;
+  border-left: 1px solid rgba(39, 61, 54, 0.06);
+}
+
+.mv-loader.mv-opening {
+  pointer-events: none;
+}
+
+.mv-loader.mv-opening .mv-shutter-left {
+  transform: translateX(-102%);
+}
+
+.mv-loader.mv-opening .mv-shutter-right {
+  transform: translateX(102%);
+}
+
+.mv-loader-stage {
+  position: relative;
+  z-index: 2;
+  width: min(520px, 88vw);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 18px;
+  transition:
+    opacity 0.34s ease,
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mv-loader.mv-opening .mv-loader-stage {
+  opacity: 0;
+  transform: translateY(-14px) scale(0.97);
+}
+
+.mv-loader-brand {
+  width: min(176px, 44vw);
+  color: var(--ink);
+}
+
+.mv-loader-brand .logo {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.mv-scene {
+  width: min(400px, 84vw);
+  margin: 4px 0 2px;
+}
+
+.mv-scene svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.mv-sun-rays {
+  animation: mv-spin 14s linear infinite;
+}
+
+@keyframes mv-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.mv-gulls {
+  animation: mv-glide 3.6s ease-in-out infinite alternate;
+}
+
+@keyframes mv-glide {
+  from {
+    transform: translate(-6px, 2px);
+  }
+  to {
+    transform: translate(8px, -4px);
+  }
+}
+
+.mv-boat {
+  animation: mv-bob 1.9s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.mv-boat.mv-boat-hop {
+  animation:
+    mv-hop 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+    mv-bob 1.9s ease-in-out 0.48s infinite;
+}
+
+@keyframes mv-bob {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-3.5px) rotate(2.5deg);
+  }
+}
+
+@keyframes mv-hop {
+  0% {
+    transform: translateY(0px) rotate(0deg) scale(1);
+  }
+  40% {
+    transform: translateY(-13px) rotate(-8deg) scale(1.06);
+  }
+  100% {
+    transform: translateY(0px) rotate(2deg) scale(1);
+  }
+}
+
+.mv-wave {
+  animation: mv-drift 2.8s ease-in-out infinite alternate;
+}
+
+.mv-wave-slow {
+  animation: mv-drift 4.2s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes mv-drift {
+  from {
+    transform: translateX(-8px);
+  }
+  to {
+    transform: translateX(8px);
+  }
+}
+
+.mv-loader-meta {
+  width: 100%;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.mv-loader-caption {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(16px, 1.8vw, 22px);
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin: 0;
+  max-width: none;
+  text-align: left;
+  animation: mv-fade-up 0.35s ease;
+}
+
+@keyframes mv-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mv-loader-num {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(26px, 3vw, 38px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--ink);
+  flex-shrink: 0;
+}
+
+.mv-loader-foot {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 6px;
+}
+
+.mv-loader-hint {
+  font-size: 13px;
+  color: var(--olive);
+  letter-spacing: 0.01em;
+}
+
+.mv-loader-skip {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 48px;
+  padding: 9px 20px;
+  min-height: 40px;
+  transition:
+    background 0.25s,
+    color 0.25s,
+    border-color 0.25s;
+}
+
+.mv-loader-skip:hover {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+/* Interactive breeze ripple on click */
+.mv-puff {
+  position: fixed;
+  z-index: 3;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 1.5px solid var(--vermilion);
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0.2);
+  opacity: 0.85;
+  animation: mv-puff-out 0.68s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes mv-puff-out {
+  to {
+    transform: translate(-50%, -50%) scale(1.85);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 540px) {
+  .mv-loader-foot {
+    flex-direction: column;
+    gap: 12px;
+  }
+}
